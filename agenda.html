@@ -15,9 +15,9 @@ button,a,input{font-family:B,sans-serif}:focus-visible{outline:3px solid var(--n
 #guide:before,#eco:before,#clase:before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:560px;background:var(--foto) 50% 30%/cover;filter:blur(46px) saturate(1.15);opacity:.34;-webkit-mask:linear-gradient(#000 35%,transparent);mask:linear-gradient(#000 35%,transparent)}
 
 /* portada A: foto a sangre, luz y vidrio */
-#home{padding:0;--alto:800px;--sube:min(-56px,calc(clamp(204px,calc(100vh - 522px),440px) - 414px))}#home.on{animation:none}
+#home{padding:0;--alto:max(800px,min(100vw,520px)*1.8);--sube:min(-56px,calc(clamp(204px,calc(100vh - 522px),440px) - 414px))}#home.on{animation:none}
 .yo{position:absolute;z-index:-1;left:0;right:0;top:0;height:calc(var(--alto) + var(--sube));overflow:hidden}
-.yo img{position:absolute;left:50%;top:var(--sube);height:var(--alto);width:auto;max-width:none;transform:translateX(-46.9%);transform-origin:47% 32%;animation:z 14s ease-in-out infinite alternate}
+.yo img{position:absolute;left:50%;top:var(--sube);height:var(--alto);width:auto;max-width:none;transform:translateX(-47.8%);transform-origin:47% 32%;animation:z 14s ease-in-out infinite alternate}
 @keyframes z{to{scale:1.045}}
 .yo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,10,.5),rgba(8,8,10,0) 20%,rgba(8,8,10,0) 40%,rgba(8,8,10,.62) 52%,rgba(8,8,10,.92) 68%,var(--neg) 98%)}
 .hero{padding:clamp(204px,calc(100vh - 522px),440px) 20px 14px;text-shadow:0 2px 24px rgba(0,0,0,.45)}
@@ -116,7 +116,7 @@ canvas#sys{width:calc(100% + 2*var(--m));margin:-6px calc(-1*var(--m)) 0;height:
 h3{font-size:20px;margin:30px 10px 12px}
 #eco .note{margin:12px 10px 20px}
 
-@media (max-height:700px){#home{--alto:640px;--sube:-158px}.hero h1{font-size:48px}.hero p{font-size:18px;margin-top:8px}.hero{padding-bottom:10px}}
+@media (max-height:700px){#home{--alto:max(640px,min(100vw,520px)*1.8);--sube:calc(162px - var(--alto)*.5)}.hero h1{font-size:48px}.hero p{font-size:18px;margin-top:8px}.hero{padding-bottom:10px}}
 @media (max-height:700px){.hero{padding-top:172px;padding-bottom:8px}.hero h1{font-size:46px}.hero p{font-size:17px}.btn.o.principal{padding-block:12px}.grupo .btn{min-height:48px;padding-block:6px}.grupo .btn small{font-size:13px}}
 @media (max-width:374px){.btn.principal small{font-size:13px;white-space:normal;line-height:1.25}}
 @media (min-width:600px){body{padding:0 10px}.yo{border-radius:0 0 30px 30px}}
@@ -353,7 +353,7 @@ f.onsubmit=async e=>{e.preventDefault();if(enviando)return;
  avisa('');ocupado(true);const inicio=hora;let r;
  try{r=await pide(REG,{method:'POST',body:new URLSearchParams({accion:'reservar',red:RED,inicio,nombre,correo,acepta:'si',web:el.web.value})})}catch(_){}
  ocupado(false);
- if(r&&r.ok===true&&r.inicio){const c={inicio:r.inicio,meet:meetOk(r.meet)};guardar(c);pista('llamada');return confirmada(c)}
+ if(r&&r.ok===true&&r.inicio){const c={inicio:r.inicio,meet:meetOk(r.meet),correo:r.correo===true};guardar(c);pista('llamada');return confirmada(c)}
  if(r&&r.error==='ocupado'){hora='';avisa('Ese cupo se acaba de tomar. Elige otra hora; tus datos siguen aquí.');await carga(true);return $('#dia').scrollIntoView()}
  if(r&&r.error==='ya_tienes'){$('#antes').hidden=true;const h=$('#hecho');h.hidden=false;h.innerHTML='<div class="caja estado" style="margin-top:20px"><h2>Ya tienes una llamada agendada.</h2><p>Si la añadiste a tu calendario, ahí está el enlace.</p></div>'+volver;return scrollTo(0,0)}
  if(r&&r.error==='datos')return avisa('Revisa tu nombre y tu correo.',el.correo);
@@ -363,7 +363,7 @@ const meetOk=u=>typeof u==='string'&&/^https:\/\/meet\.google\.com\/[A-Za-z0-9\-
 /* solo se guarda la fecha y el enlace, nunca datos personales */
 const guardar=c=>{try{localStorage.setItem(CLAVE,JSON.stringify(c))}catch(_){}};
 const olvidar=()=>{try{localStorage.removeItem(CLAVE)}catch(_){}};
-function guardada(){try{const c=JSON.parse(localStorage.getItem(CLAVE));if(c&&+new Date(c.inicio)+15*60000>Date.now())return{inicio:c.inicio,meet:meetOk(c.meet)};if(c)olvidar()}catch(_){}return null}
+function guardada(){try{const c=JSON.parse(localStorage.getItem(CLAVE));if(c&&+new Date(c.inicio)+15*60000>Date.now())return{inicio:c.inicio,meet:meetOk(c.meet),correo:c.correo===true};if(c)olvidar()}catch(_){}return null}
 function ics(inicio,meet){const z=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,''),a=new Date(inicio),b=new Date(+a+15*60000);
  const tx=s=>s.replace(/\\/g,'\\\\').replace(/[,;]/g,'\\$&').replace(/\n/g,'\\n');
  const alarma=m=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Tu llamada con Jesús Rodríguez',`TRIGGER:-PT${m}`,'END:VALARM'];
@@ -375,12 +375,12 @@ function ics(inicio,meet){const z=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,'')
  const n=new TextEncoder();return l.map(s=>{let o='',k=0;for(const c of s){const w=n.encode(c).length;if(k+w>74){o+='\r\n ';k=1}o+=c;k+=w}return o}).join('\r\n')}
 async function copia(texto,boton){let ok=true;try{await navigator.clipboard.writeText(texto)}catch(_){const r=document.createRange();r.selectNodeContents($('#enlace'));getSelection().removeAllRanges();getSelection().addRange(r);try{ok=document.execCommand('copy')}catch(e){ok=false}}
  boton.firstChild.textContent=ok?'Enlace copiado ✓':'Mantén pulsado el enlace para copiarlo'}
-function confirmada({inicio,meet}){$('#antes').hidden=true;const h=$('#hecho');h.hidden=false;
+function confirmada({inicio,meet,correo}){$('#antes').hidden=true;const h=$('#hecho');h.hidden=false;
  h.innerHTML=`<div class="sello"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></div><h2>Llamada<span class="mano">${meet?'confirmada.':'reservada.'}</span></h2>
  <div class="boleto"><b>${Mayus(fmt(inicio,LARGO))}</b><strong>${fmt(inicio,HM)}</strong><small>Hora de Colombia${local(inicio)?' · tu hora: '+local(inicio):''} · 15 minutos</small></div>
  ${meet?'':'<p class="aviso-meet">Tu llamada quedó reservada. Vuelve a abrir esta página antes de la hora.</p>'}
  <a class="btn o" id="ics" download="llamada-jesus-rodriguez.ics">Añadir a mi calendario<small>Te avisa 1 hora y 10 minutos antes</small></a>
- ${meet?'<div class="caja meet"><p>Guarda este enlace: no enviamos correo.</p><span id="enlace"></span></div><button type="button" class="btn" id="copiar">Copiar enlace de Meet</button><a class="btn" id="entrar" target="_blank" rel="noopener">Entrar a la llamada<small>El día de la cita</small></a>':''}
+ ${meet?'<div class="caja meet"><p>'+(correo?'También te lo enviamos a tu correo. Si no lo ves, revisa spam.':'Guarda este enlace.')+'</p><span id="enlace"></span></div><button type="button" class="btn" id="copiar">Copiar enlace de Meet</button><a class="btn" id="entrar" target="_blank" rel="noopener">Entrar a la llamada<small>El día de la cita</small></a>':''}
  <a class="btn" href="index.html">Volver al inicio</a><button type="button" class="olvidar" id="olvidar">Olvidar en este equipo</button>`;
  if(meet){$('#enlace').textContent=meet.replace('https://','');$('#entrar').href=meet;$('#copiar').onclick=e=>copia(meet,e.currentTarget)}
  $('#ics').href=URL.createObjectURL(new Blob([ics(inicio,meet)],{type:'text/calendar;charset=utf-8'}));

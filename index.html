@@ -14,9 +14,9 @@ button,a,input{font-family:B,sans-serif}:focus-visible{outline:3px solid var(--n
 #guide:before,#eco:before,#clase:before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:560px;background:var(--foto) 50% 30%/cover;filter:blur(46px) saturate(1.15);opacity:.34;-webkit-mask:linear-gradient(#000 35%,transparent);mask:linear-gradient(#000 35%,transparent)}
 
 /* portada A: foto a sangre, luz y vidrio */
-#home{padding:0;--alto:800px;--sube:min(-56px,calc(clamp(204px,calc(100vh - 522px),440px) - 414px))}#home.on{animation:none}
+#home{padding:0;--alto:max(800px,min(100vw,520px)*1.8);--sube:min(-56px,calc(clamp(204px,calc(100vh - 522px),440px) - 414px))}#home.on{animation:none}
 .yo{position:absolute;z-index:-1;left:0;right:0;top:0;height:calc(var(--alto) + var(--sube));overflow:hidden}
-.yo img{position:absolute;left:50%;top:var(--sube);height:var(--alto);width:auto;max-width:none;transform:translateX(-46.9%);transform-origin:47% 32%;animation:z 14s ease-in-out infinite alternate}
+.yo img{position:absolute;left:50%;top:var(--sube);height:var(--alto);width:auto;max-width:none;transform:translateX(-47.8%);transform-origin:47% 32%;animation:z 14s ease-in-out infinite alternate}
 @keyframes z{to{scale:1.045}}
 .yo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,10,.5),rgba(8,8,10,0) 20%,rgba(8,8,10,0) 40%,rgba(8,8,10,.62) 52%,rgba(8,8,10,.92) 68%,var(--neg) 98%)}
 .hero{padding:clamp(204px,calc(100vh - 522px),440px) 20px 14px;text-shadow:0 2px 24px rgba(0,0,0,.45)}
@@ -115,7 +115,7 @@ canvas#sys{width:calc(100% + 2*var(--m));margin:-6px calc(-1*var(--m)) 0;height:
 h3{font-size:20px;margin:30px 10px 12px}
 #eco .note{margin:12px 10px 20px}
 
-@media (max-height:700px){#home{--alto:640px;--sube:-158px}.hero h1{font-size:48px}.hero p{font-size:18px;margin-top:8px}.hero{padding-bottom:10px}}
+@media (max-height:700px){#home{--alto:max(640px,min(100vw,520px)*1.8);--sube:calc(162px - var(--alto)*.5)}.hero h1{font-size:48px}.hero p{font-size:18px;margin-top:8px}.hero{padding-bottom:10px}}
 @media (max-height:700px){.hero{padding-top:172px;padding-bottom:8px}.hero h1{font-size:46px}.hero p{font-size:17px}.btn.o.principal{padding-block:12px}.grupo .btn{min-height:48px;padding-block:6px}.grupo .btn small{font-size:13px}}
 @media (max-width:374px){.btn.principal small{font-size:13px;white-space:normal;line-height:1.25}}
 @media (min-width:600px){body{padding:0 10px}.yo{border-radius:0 0 30px 30px}}
@@ -467,7 +467,7 @@ function datos(f){const el=f.elements,err=f.querySelector('#err'),nombre=el.nomb
  LEAD={nombre,correo,whatsapp};return{...LEAD,acepta:'si',web:el.web.value}}
 const rellena=f=>['nombre','correo','whatsapp'].forEach(k=>f.elements[k].value=LEAD[k]);
 function registro(){const d=data(),q=$('#q');
- q.innerHTML=`<h2 class="res">${d.title}<span class="mano">está listo.</span></h2><p class="tip">Tu plan y tu guía en PDF, para descargar ahora.</p><form id="reg" novalidate>${CAMPOS}<button class="btn o" type="submit">Ver mi plan</button></form>`;
+ q.innerHTML=`<h2 class="res">${d.title}<span class="mano">está listo.</span></h2><p class="tip">Déjame tus datos y descarga tu guía en PDF.</p><form id="reg" novalidate>${CAMPOS}<button class="btn o" type="submit">Continuar a mi descarga</button></form>`;
  const f=$('#reg');rellena(f);
  f.onsubmit=e=>{e.preventDefault();const v=datos(f);if(!v)return;guardaFrase();
   if(REG){try{fetch(REG,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({...v,red:RED,nivel:PUNTOS[A.p],respuestas:`Ayuda ${conA(A.q)} con ${A.k} | Freno: ${FRENOS[A.p][A.f].o} | Tiempo: ${TIEMPOS[A.t]}`})}).catch(()=>{})}catch(_){}}
