@@ -163,7 +163,7 @@ form{margin-top:18px}
 form .btn{min-height:74px}form .btn:disabled{filter:saturate(.5) brightness(.8);cursor:progress}
 .peq{font-size:var(--apoyo);color:var(--gris);margin:10px 10px 0;text-align:center}
 #aviso:not(:empty){background:#fff;color:var(--tinta);border-radius:20px;padding:13px 18px;margin-bottom:8px;font-weight:700;line-height:1.3;border-left:6px solid var(--nar);animation:sube .3s var(--e)}
-.campo select{display:block;width:100%;min-height:34px;border:0;background:none;color:#fff;font:700 18px B,sans-serif;padding:3px 0 2px;margin-left:-4px}.campo select option{color:#000}
+.elige{border:0;margin:18px 0 0;padding:0;min-width:0}.elige legend{font:800 19px/1.3 B;letter-spacing:-.025em;color:#fff;padding:0 8px;margin-bottom:10px}.elige label{position:relative;display:flex;align-items:center;gap:15px;background:var(--vidrio);border:1.5px solid var(--borde);border-radius:20px;padding:12px 18px;margin-bottom:8px;min-height:58px;font:700 17px/1.3 B;cursor:pointer;transition:background-color .18s,border-color .18s}.elige input{position:absolute;opacity:0;width:1px;height:1px}.elige span:before{content:"";display:inline-block;vertical-align:middle;box-sizing:border-box;width:28px;height:28px;margin-right:15px;border-radius:50%;border:2px solid var(--gris);font:800 17px/24px B;text-align:center;color:var(--tinta)}.elige span{display:flex;align-items:center}.elige span:before{flex:none}.elige label:has(:checked){border-color:var(--nar);background:rgba(255,90,0,.16)}.elige input:checked+span:before{content:"✓";background:var(--nar);border-color:var(--nar)}.elige label:has(:focus-visible){outline:2px solid #fff;outline-offset:2px}
 .estado{text-align:center;padding:30px 20px 24px}.estado h2{font-size:34px;line-height:1.02;letter-spacing:-.045em}.estado p{color:#D5DAE2;margin:12px 0 0}
 .estado .btn{margin-top:14px;text-align:left}.estado+.btn,.estado~.btn{margin-top:8px}
 .gira{width:46px;height:46px;margin:0 auto 16px;border-radius:50%;border:4px solid rgba(255,255,255,.15);border-top-color:var(--nar);animation:gira .8s linear infinite}
@@ -210,10 +210,10 @@ form .btn{min-height:74px}form .btn:disabled{filter:saturate(.5) brightness(.8);
   <div class="elegida" id="elegida"></div>
   <label class="campo">Nombre<input name="nombre" autocomplete="name" maxlength="80"></label>
   <label class="campo">Correo<input name="correo" type="email" inputmode="email" autocomplete="email" maxlength="120"></label>
-  <label class="campo">¿Qué sabes hacer bien?<select name="sabe"><option value="">Elige una</option><option>Cocina y alimentos</option><option>Belleza y cuidado personal</option><option>Salud y bienestar</option><option>Oficios y reparaciones</option><option>Ventas y negocios</option><option>Diseño y contenido</option><option>Enseñar o explicar</option><option>Otra cosa</option></select></label>
-  <label class="campo">¿Qué te frena hoy?<select name="freno"><option value="">Elige una</option><option>No sé qué ofrecer</option><option>Tengo la idea y no sé arrancar</option><option>Publico y no me compran</option><option>Me falta tiempo</option><option>Otra cosa</option></select></label>
-  <label class="campo">¿Ya has vendido lo que sabes?<select name="ventas"><option value="">Elige una</option><option>Todavía no</option><option>Algunas veces</option><option>Sí, de forma constante</option></select></label>
-  <label class="campo">¿Invertirías en aprender?<select name="invierte"><option value="">Elige una</option><option>Sí, quiero empezar ya</option><option>Sí, cuando vea cómo me ayuda</option><option>Por ahora no puedo</option></select></label>
+  <fieldset class="elige"><legend>¿Qué sabes hacer bien?</legend><label><input type="radio" name="sabe" value="Cocina y alimentos"><span>Cocina y alimentos</span></label><label><input type="radio" name="sabe" value="Belleza y cuidado personal"><span>Belleza y cuidado personal</span></label><label><input type="radio" name="sabe" value="Salud y bienestar"><span>Salud y bienestar</span></label><label><input type="radio" name="sabe" value="Oficios y reparaciones"><span>Oficios y reparaciones</span></label><label><input type="radio" name="sabe" value="Ventas y negocios"><span>Ventas y negocios</span></label><label><input type="radio" name="sabe" value="Diseño y contenido"><span>Diseño y contenido</span></label><label><input type="radio" name="sabe" value="Enseñar o explicar"><span>Enseñar o explicar</span></label><label><input type="radio" name="sabe" value="Otra cosa"><span>Otra cosa</span></label></fieldset>
+  <fieldset class="elige"><legend>¿Qué te frena hoy?</legend><label><input type="radio" name="freno" value="No sé qué ofrecer"><span>No sé qué ofrecer</span></label><label><input type="radio" name="freno" value="Tengo la idea y no sé arrancar"><span>Tengo la idea y no sé arrancar</span></label><label><input type="radio" name="freno" value="Publico y no me compran"><span>Publico y no me compran</span></label><label><input type="radio" name="freno" value="Me falta tiempo"><span>Me falta tiempo</span></label><label><input type="radio" name="freno" value="Otra cosa"><span>Otra cosa</span></label></fieldset>
+  <fieldset class="elige"><legend>¿Ya has vendido lo que sabes?</legend><label><input type="radio" name="ventas" value="Todavía no"><span>Todavía no</span></label><label><input type="radio" name="ventas" value="Algunas veces"><span>Algunas veces</span></label><label><input type="radio" name="ventas" value="Sí, de forma constante"><span>Sí, de forma constante</span></label></fieldset>
+  <fieldset class="elige"><legend>¿Invertirías en aprender?</legend><label><input type="radio" name="invierte" value="Sí, quiero empezar ya"><span>Sí, quiero empezar ya</span></label><label><input type="radio" name="invierte" value="Sí, cuando vea cómo me ayuda"><span>Sí, cuando vea cómo me ayuda</span></label><label><input type="radio" name="invierte" value="Por ahora no puedo"><span>Por ahora no puedo</span></label></fieldset>
   <label class="trampa" aria-hidden="true">Web<input name="web" tabindex="-1" autocomplete="off"></label>
   <label class="ok"><input type="checkbox" name="acepta"><span>Autorizo guardar estos datos para agendar mi llamada. <a href="privacidad.html" target="_blank" rel="noopener" style="color:inherit">Privacidad</a></span></label>
   <p id="aviso" role="alert"></p>
@@ -378,10 +378,10 @@ f.onsubmit=async e=>{e.preventDefault();if(enviando)return;
  if(nombre.length<2)return avisa('Escribe tu nombre.',el.nombre);
  if(!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/.test(correo))return avisa('Escribe un correo válido.',el.correo);
  const sabe=el.sabe.value,freno=el.freno.value,ventas=el.ventas.value,invierte=el.invierte.value;
- if(!sabe)return avisa('Elige qué sabes hacer.',el.sabe);
- if(!freno)return avisa('Elige qué te frena hoy.',el.freno);
- if(!ventas)return avisa('Dime si ya has vendido.',el.ventas);
- if(!invierte)return avisa('Falta la última: ¿invertirías en aprender?',el.invierte);
+ if(!sabe)return avisa('Elige qué sabes hacer.',el.sabe[0]);
+ if(!freno)return avisa('Elige qué te frena hoy.',el.freno[0]);
+ if(!ventas)return avisa('Dime si ya has vendido.',el.ventas[0]);
+ if(!invierte)return avisa('Falta la última: ¿invertirías en aprender?',el.invierte[0]);
  if(!el.acepta.checked)return avisa('Marca la autorización para agendar.',el.acepta);
  avisa('');ocupado(true);const inicio=hora;let r;
  try{r=await pide(REG,{method:'POST',body:new URLSearchParams({accion:'reservar',red:RED,inicio,nombre,correo,sabe,freno,ventas,invierte,acepta:'si',web:el.web.value})})}catch(_){}
