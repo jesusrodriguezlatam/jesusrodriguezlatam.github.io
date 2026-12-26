@@ -199,6 +199,7 @@ form .btn{min-height:74px}form .btn:disabled{filter:saturate(.5) brightness(.8);
   <label class="campo">¿Qué sabes hacer bien?<input name="sabe" maxlength="120" placeholder="Por ejemplo: cocinar, vender, diseñar"></label>
   <label class="campo">¿Qué te frena hoy?<select name="freno"><option value="">Elige una</option><option>No sé qué ofrecer</option><option>Tengo la idea y no sé arrancar</option><option>Publico y no me compran</option><option>Me falta tiempo</option><option>Otra cosa</option></select></label>
   <label class="campo">¿Ya has vendido lo que sabes?<select name="ventas"><option value="">Elige una</option><option>Todavía no</option><option>Algunas veces</option><option>Sí, de forma constante</option></select></label>
+  <label class="campo">Si ves que te sirve, ¿invertirías en aprender?<select name="invierte"><option value="">Elige una</option><option>Sí, quiero empezar ya</option><option>Sí, cuando vea cómo me ayuda</option><option>Por ahora no puedo</option></select></label>
   <label class="trampa" aria-hidden="true">Web<input name="web" tabindex="-1" autocomplete="off"></label>
   <label class="ok"><input type="checkbox" name="acepta"><span>Autorizo guardar estos datos para agendar mi llamada. <a href="privacidad.html" target="_blank" rel="noopener" style="color:inherit">Privacidad</a></span></label>
   <p id="aviso" role="alert"></p>
@@ -361,13 +362,14 @@ f.onsubmit=async e=>{e.preventDefault();if(enviando)return;
  if(!hora)return avisa('Elige una hora.');
  if(nombre.length<2)return avisa('Escribe tu nombre.',el.nombre);
  if(!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/.test(correo))return avisa('Escribe un correo válido.',el.correo);
- const sabe=el.sabe.value.trim(),freno=el.freno.value,ventas=el.ventas.value;
+ const sabe=el.sabe.value.trim(),freno=el.freno.value,ventas=el.ventas.value,invierte=el.invierte.value;
  if(sabe.length<2)return avisa('Cuéntame qué sabes hacer.',el.sabe);
  if(!freno)return avisa('Elige qué te frena hoy.',el.freno);
  if(!ventas)return avisa('Dime si ya has vendido.',el.ventas);
+ if(!invierte)return avisa('Falta la última: ¿invertirías en aprender?',el.invierte);
  if(!el.acepta.checked)return avisa('Marca la autorización para agendar.',el.acepta);
  avisa('');ocupado(true);const inicio=hora;let r;
- try{r=await pide(REG,{method:'POST',body:new URLSearchParams({accion:'reservar',red:RED,inicio,nombre,correo,sabe,freno,ventas,acepta:'si',web:el.web.value})})}catch(_){}
+ try{r=await pide(REG,{method:'POST',body:new URLSearchParams({accion:'reservar',red:RED,inicio,nombre,correo,sabe,freno,ventas,invierte,acepta:'si',web:el.web.value})})}catch(_){}
  ocupado(false);
  if(r&&r.ok===true&&r.inicio){const c={inicio:r.inicio,meet:meetOk(r.meet),correo:r.correo===true};guardar(c);pista('llamada');return confirmada(c)}
  if(r&&r.error==='ocupado'){hora='';avisa('Ese cupo se acaba de tomar. Elige otra hora; tus datos siguen aquí.');await carga(true);return $('#dia').scrollIntoView()}
