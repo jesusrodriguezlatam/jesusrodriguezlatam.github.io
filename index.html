@@ -484,7 +484,7 @@ function registro(){const d=data(),q=$('#q');
  q.innerHTML=`<h2 class="res">${d.title}<span class="mano">está listo.</span></h2><p class="tip">Déjame tus datos y descarga tu guía en PDF.</p><form id="reg" novalidate>${CAMPOS}<button class="btn o" type="submit">Continuar a mi descarga</button></form>`;
  const f=$('#reg');rellena(f);
  f.onsubmit=e=>{e.preventDefault();const v=datos(f);if(!v)return;guardaFrase();
-  if(REG){try{fetch(REG,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({...v,red:RED,nivel:PUNTOS[A.p],oficio:A.s,meta:A.m,freno:FRENOS[A.p][A.f].o,tiempo:TIEMPOS[A.t],respuestas:`Profesión: ${A.s} | Meta: ${A.m} | Freno: ${FRENOS[A.p][A.f].o} | Tiempo: ${TIEMPOS[A.t]}`})}).catch(()=>{})}catch(_){}}
+  if(REG){try{fetch(REG,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({...v,red:RED,nivel:PUNTOS[A.p],oficio:A.s,meta:A.m,freno:FRENOS[A.p][A.f].o,tiempo:TIEMPOS[A.t],respuestas:`Guía PDF | Profesión: ${A.s} | Meta: ${A.m} | Freno: ${FRENOS[A.p][A.f].o} | Tiempo: ${TIEMPOS[A.t]}`})}).catch(()=>{})}catch(_){}}
   pista('registro');location.href='recurso.html#'+codigo()};scrollTo(0,0)}
 /* lista de la primera clase: queda en la misma hoja */
 function clase(){const q=$('#lista');q.innerHTML=`<h2>Mi primera <span class="mano">clase.</span></h2><p class="tip">Aún no tiene fecha. Déjame tus datos y te aviso cuando abra.</p><form id="cl" novalidate>${CAMPOS}<button class="btn o" type="submit">Quiero que me avises</button></form>`;
