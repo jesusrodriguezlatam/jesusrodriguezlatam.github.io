@@ -386,7 +386,7 @@ f.onsubmit=async e=>{e.preventDefault();if(enviando)return;
  if(!invierte)return avisa('Falta la última: ¿invertirías en aprender?',el.invierte[0]);
  if(!el.acepta.checked)return avisa('Marca la autorización para agendar.',el.acepta);
  avisa('');ocupado(true);const inicio=hora;let r;
- try{r=await pide(REG,{method:'POST',body:new URLSearchParams({accion:'reservar',red:RED,inicio,nombre,correo,oficio,sabe:`${sabe} · Profesión: ${oficio}`,freno,ventas,invierte,acepta:'si',web:el.web.value})})}catch(_){}
+ try{r=await pide(REG,{method:'POST',body:new URLSearchParams({accion:'reservar',red:RED,inicio,nombre,correo,oficio,sabe,freno,ventas,invierte,acepta:'si',web:el.web.value})})}catch(_){}
  ocupado(false);
  if(r&&r.ok===true&&r.inicio){const c={inicio:r.inicio,meet:meetOk(r.meet),correo:r.correo===true};guardar(c);pista('llamada');return confirmada(c)}
  if(r&&r.error==='ocupado'){hora='';avisa('Ese cupo se acaba de tomar. Elige otra hora; tus datos siguen aquí.');await carga(true);return $('#dia').scrollIntoView()}
