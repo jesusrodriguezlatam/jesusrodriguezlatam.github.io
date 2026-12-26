@@ -210,6 +210,7 @@ form .btn{min-height:74px}form .btn:disabled{filter:saturate(.5) brightness(.8);
   <div class="elegida" id="elegida"></div>
   <label class="campo">Nombre<input name="nombre" autocomplete="name" maxlength="80"></label>
   <label class="campo">Correo<input name="correo" type="email" inputmode="email" autocomplete="email" maxlength="120"></label>
+  <label class="campo">¿A qué te dedicas?<input name="oficio" autocomplete="organization-title" maxlength="60" placeholder="Tu profesión u oficio"></label>
   <fieldset class="elige"><legend>¿Qué sabes hacer bien?</legend><label><input type="radio" name="sabe" value="Dinero y finanzas"><span>Dinero y finanzas</span></label><label><input type="radio" name="sabe" value="Negocios, ventas y marketing"><span>Negocios, ventas y marketing</span></label><label><input type="radio" name="sabe" value="Salud y bienestar"><span>Salud y bienestar</span></label><label><input type="radio" name="sabe" value="Tecnología e inteligencia artificial"><span>Tecnología e inteligencia artificial</span></label><label><input type="radio" name="sabe" value="Desarrollo personal y espiritualidad"><span>Desarrollo personal y espiritualidad</span></label><label><input type="radio" name="sabe" value="Belleza y moda"><span>Belleza y moda</span></label><label><input type="radio" name="sabe" value="Gastronomía"><span>Gastronomía</span></label><label><input type="radio" name="sabe" value="Oficios y habilidades prácticas"><span>Oficios y habilidades prácticas</span></label><label><input type="radio" name="sabe" value="Otro sector"><span>Otro sector</span></label></fieldset>
   <fieldset class="elige"><legend>¿Qué te frena hoy?</legend><label><input type="radio" name="freno" value="No sé qué ofrecer"><span>No sé qué ofrecer</span></label><label><input type="radio" name="freno" value="Tengo la idea y no sé arrancar"><span>Tengo la idea y no sé arrancar</span></label><label><input type="radio" name="freno" value="Publico y no me compran"><span>Publico y no me compran</span></label><label><input type="radio" name="freno" value="Me falta tiempo"><span>Me falta tiempo</span></label><label><input type="radio" name="freno" value="Otra cosa"><span>Otra cosa</span></label></fieldset>
   <fieldset class="elige"><legend>¿Ya has vendido lo que sabes?</legend><label><input type="radio" name="ventas" value="Todavía no"><span>Todavía no</span></label><label><input type="radio" name="ventas" value="Algunas veces"><span>Algunas veces</span></label><label><input type="radio" name="ventas" value="Sí, de forma constante"><span>Sí, de forma constante</span></label></fieldset>
@@ -377,14 +378,15 @@ f.onsubmit=async e=>{e.preventDefault();if(enviando)return;
  if(!hora)return avisa('Elige una hora.');
  if(nombre.length<2)return avisa('Escribe tu nombre.',el.nombre);
  if(!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/.test(correo))return avisa('Escribe un correo válido.',el.correo);
- const sabe=el.sabe.value,freno=el.freno.value,ventas=el.ventas.value,invierte=el.invierte.value;
+ const oficio=el.oficio.value.replace(/[<>|]/g,'').trim().slice(0,60),sabe=el.sabe.value,freno=el.freno.value,ventas=el.ventas.value,invierte=el.invierte.value;
+ if(oficio.length<3)return avisa('Escribe a qué te dedicas.',el.oficio);
  if(!sabe)return avisa('Elige qué sabes hacer.',el.sabe[0]);
  if(!freno)return avisa('Elige qué te frena hoy.',el.freno[0]);
  if(!ventas)return avisa('Dime si ya has vendido.',el.ventas[0]);
  if(!invierte)return avisa('Falta la última: ¿invertirías en aprender?',el.invierte[0]);
  if(!el.acepta.checked)return avisa('Marca la autorización para agendar.',el.acepta);
  avisa('');ocupado(true);const inicio=hora;let r;
- try{r=await pide(REG,{method:'POST',body:new URLSearchParams({accion:'reservar',red:RED,inicio,nombre,correo,sabe,freno,ventas,invierte,acepta:'si',web:el.web.value})})}catch(_){}
+ try{r=await pide(REG,{method:'POST',body:new URLSearchParams({accion:'reservar',red:RED,inicio,nombre,correo,oficio,sabe:`${sabe} · Profesión: ${oficio}`,freno,ventas,invierte,acepta:'si',web:el.web.value})})}catch(_){}
  ocupado(false);
  if(r&&r.ok===true&&r.inicio){const c={inicio:r.inicio,meet:meetOk(r.meet),correo:r.correo===true};guardar(c);pista('llamada');return confirmada(c)}
  if(r&&r.error==='ocupado'){hora='';avisa('Ese cupo se acaba de tomar. Elige otra hora; tus datos siguen aquí.');await carga(true);return $('#dia').scrollIntoView()}
