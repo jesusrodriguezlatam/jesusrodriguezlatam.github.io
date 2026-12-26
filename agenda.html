@@ -17,7 +17,7 @@ button,a,input{font-family:B,sans-serif}:focus-visible{outline:3px solid var(--n
 /* portada A: foto a sangre, luz y vidrio */
 #home{padding:0;--alto:max(800px,min(100vw,520px)*1.8);--sube:min(-56px,calc(clamp(204px,calc(100vh - 522px),440px) - 414px))}#home.on{animation:none}
 .yo{position:absolute;z-index:-1;left:0;right:0;top:0;height:calc(var(--alto) + var(--sube));overflow:hidden}
-.yo img{position:absolute;left:50%;top:var(--sube);height:var(--alto);width:auto;max-width:none;transform:translateX(-47.8%);transform-origin:47% 32%;animation:z 14s ease-in-out infinite alternate}
+.yo img{position:absolute;left:calc(50% - var(--alto)*.29363);top:var(--sube);height:var(--alto);width:calc(var(--alto)*.61429);max-width:none;transform-origin:calc(var(--alto)*.29363) 32%;animation:z 14s ease-in-out infinite alternate}
 @keyframes z{to{scale:1.045}}
 .yo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,10,.5),rgba(8,8,10,0) 20%,rgba(8,8,10,0) 40%,rgba(8,8,10,.62) 52%,rgba(8,8,10,.92) 68%,var(--neg) 98%)}
 .hero{padding:clamp(204px,calc(100vh - 522px),440px) 20px 14px;text-shadow:0 2px 24px rgba(0,0,0,.45)}
@@ -108,7 +108,7 @@ pre{white-space:pre-wrap;font:400 15px/1.55 B,sans-serif;background:rgba(0,0,0,.
 .campo.grande{font-size:17px;color:#fff}.campo.grande input{font-size:24px;font-weight:800;letter-spacing:-.03em}.campo.grande input::placeholder{color:rgba(197,204,215,.42)}
 canvas#sys{width:calc(100% + 2*var(--m));margin:-6px calc(-1*var(--m)) 0;height:clamp(270px,calc(100vh - 482px),400px);display:block;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}canvas#sys:active{cursor:grabbing}
 #info{position:relative;background:var(--gris);color:var(--tinta);border-radius:30px;padding:16px 20px 14px}
-#info .cab{display:flex;justify-content:space-between;align-items:center;font:800 15px B,sans-serif}#est{font-size:var(--mini);font-weight:700;background:var(--tinta);color:#fff;border-radius:99px;padding:5px 12px}
+#info .cab{display:flex;justify-content:space-between;align-items:center;font:800 15px B,sans-serif}#est{width:40px;height:40px;border-radius:50%;background:var(--tinta);display:grid;place-content:center}#est svg{width:23px;height:23px;fill:none;stroke:var(--nar);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #nom{display:block;font:800 clamp(34px,10.4vw,44px)/1 B,sans-serif;letter-spacing:-.055em;margin-top:6px;white-space:nowrap}#que{font:500 var(--cuerpo)/1.3 B,sans-serif;margin:6px 0 0;min-height:2.6em}
 .mando{display:flex;align-items:center;gap:12px;margin-top:8px}.mando button{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:var(--tinta);cursor:pointer;position:relative}.mando button:after{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:translate(-65%,-50%) rotate(-45deg)}.mando #previa:after{transform:translate(-35%,-50%) rotate(135deg)}
 #ticks{flex:1;display:flex;gap:4px}#ticks i{flex:1;height:5px;border-radius:9px;background:rgba(11,11,12,.22);transition:background-color .3s}#ticks i.on{background:var(--tinta)}
@@ -152,6 +152,7 @@ form{margin-top:18px}
 form .btn{min-height:74px}form .btn:disabled{filter:saturate(.5) brightness(.8);cursor:progress}
 .peq{font-size:var(--apoyo);color:var(--gris);margin:10px 10px 0;text-align:center}
 #aviso:not(:empty){background:#fff;color:var(--tinta);border-radius:20px;padding:13px 18px;margin-bottom:8px;font-weight:700;line-height:1.3;border-left:6px solid var(--nar);animation:sube .3s var(--e)}
+.campo select{display:block;width:100%;min-height:34px;border:0;background:none;color:#fff;font:700 18px B,sans-serif;padding:3px 0 2px;margin-left:-4px}.campo select option{color:#000}
 .estado{text-align:center;padding:30px 20px 24px}.estado h2{font-size:34px;line-height:1.02;letter-spacing:-.045em}.estado p{color:#D5DAE2;margin:12px 0 0}
 .estado .btn{margin-top:14px;text-align:left}.estado+.btn,.estado~.btn{margin-top:8px}
 .gira{width:46px;height:46px;margin:0 auto 16px;border-radius:50%;border:4px solid rgba(255,255,255,.15);border-top-color:var(--nar);animation:gira .8s linear infinite}
@@ -195,6 +196,9 @@ form .btn{min-height:74px}form .btn:disabled{filter:saturate(.5) brightness(.8);
   <div class="elegida" id="elegida"></div>
   <label class="campo">Nombre<input name="nombre" autocomplete="name" maxlength="80"></label>
   <label class="campo">Correo<input name="correo" type="email" inputmode="email" autocomplete="email" maxlength="120"></label>
+  <label class="campo">¿Qué sabes hacer bien?<input name="sabe" maxlength="120" placeholder="Por ejemplo: cocinar, vender, diseñar"></label>
+  <label class="campo">¿Qué te frena hoy?<select name="freno"><option value="">Elige una</option><option>No sé qué ofrecer</option><option>Tengo la idea y no sé arrancar</option><option>Publico y no me compran</option><option>Me falta tiempo</option><option>Otra cosa</option></select></label>
+  <label class="campo">¿Ya has vendido lo que sabes?<select name="ventas"><option value="">Elige una</option><option>Todavía no</option><option>Algunas veces</option><option>Sí, de forma constante</option></select></label>
   <label class="trampa" aria-hidden="true">Web<input name="web" tabindex="-1" autocomplete="off"></label>
   <label class="ok"><input type="checkbox" name="acepta"><span>Autorizo guardar estos datos para agendar mi llamada. <a href="privacidad.html" target="_blank" rel="noopener" style="color:inherit">Privacidad</a></span></label>
   <p id="aviso" role="alert"></p>
@@ -252,7 +256,7 @@ function leer(h){const u=new URLSearchParams(h.slice(1)),v=['p','f','t'].map(x=>
  if(!PUNTOS[v[0]]||!FRENOS[v[0]][v[1]]||!TIEMPOS[v[2]])return null;let s={};try{s=JSON.parse(localStorage.getItem(CLAVE_MAPA))||{}}catch(_){}
  return{p:v[0],f:v[1],t:v[2],q:pule(String(s.q||''),'a'),k:pule(String(s.k||''),'con')}}
 const PROMPT=(p,q,k,f,t)=>`Actúa como mi mentor de negocios. Ayudo ${q} con ${k}. Hoy estoy aquí: ${p}. Lo que me frena: ${f}. Esta semana tengo: ${t}. Antes de aconsejarme, hazme 5 preguntas, una por una, sobre mis clientes, lo que ya intenté y mis números reales. Después dame: la causa más probable de mi freno, una oferta pequeña para probar, el texto exacto que debo enviar y un plan que quepa en mi tiempo. Separa lo que es dato de lo que es suposición y no inventes cifras.`;
-const M=[['ORBIT','Saber quién eres y por qué creerte','En uso'],['GRAVITY','Entender a quién ayudas y qué le duele','En uso'],['AURA','Que se te reconozca al verte','En uso'],['IMPACT','Contenido con intención','En uso'],['STAGE','Verte y oírte como profesional','En uso'],['PATTERN','Convertir lo que sabes en una oferta','En pruebas'],['NEURO FRAME','Enseñar para que se entienda y se aplique','En pruebas'],['WINNER ROCKET','Que las personas decidan con claridad','En pruebas'],['PULSE','Crecer tu audiencia y luego anunciar','En pruebas'],['ASCEND','Un programa que crece contigo','En construcción'],['AI OS','Inteligencia artificial haciendo lo repetitivo','En pruebas'],['SYSTEMS','Tus números bajo control','En construcción'],['DEBRIEFING','Aprender de cada resultado','En pruebas']];
+const M=[['ORBIT','Saber quién eres y por qué creerte'],['GRAVITY','Entender a quién ayudas y qué le duele'],['AURA','Que se te reconozca al verte'],['IMPACT','Contenido con intención'],['STAGE','Verte y oírte como profesional'],['PATTERN','Convertir lo que sabes en una oferta'],['NEURO FRAME','Enseñar para que se entienda y se aplique'],['WINNER ROCKET','Que las personas decidan con claridad'],['PULSE','Crecer tu audiencia y luego anunciar'],['ASCEND','Un programa que crece contigo'],['AI OS','Inteligencia artificial haciendo lo repetitivo'],['SYSTEMS','Tus números bajo control'],['DEBRIEFING','Aprender de cada resultado']];
 function data(){const f=FRENOS[A.p][A.f],L=t=>llena(t,A.q,A.k),pl=PLAN[A.t](f);
  return{title:TITULO[A.p],copia:L(f.m),plan:pl,blocks:[['Tu freno: '+f.o.charAt(0).toLowerCase()+f.o.slice(1),'Lo que está pasando',f.d],['Hoy mismo',f.h,`«${L(f.m)}» ${f.a}.`],['Tu venta','Tu oferta para probar',`«${L(OFERTA[A.p][0])}» ${OFERTA[A.p][1]}`],['Tu contenido','Tu próxima publicación',`Empieza así: «${L(f.v)}».`],['Tu tiempo: '+TIEMPOS[A.t].toLowerCase(),'Tu plan de esta semana',pl.map(([d,x])=>`${d}: ${x}.`).join(' ')],['Mídelo','El número que manda',f.n],['Lo que sigue','El paso a lo digital',DIGITAL[A.p]]],
  prompt:PROMPT(PUNTOS[A.p].toLowerCase(),A.q?conA(A.q):'a ___',A.k||'___',f.o.toLowerCase(),TIEMPOS[A.t].toLowerCase())}}
@@ -357,9 +361,13 @@ f.onsubmit=async e=>{e.preventDefault();if(enviando)return;
  if(!hora)return avisa('Elige una hora.');
  if(nombre.length<2)return avisa('Escribe tu nombre.',el.nombre);
  if(!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/.test(correo))return avisa('Escribe un correo válido.',el.correo);
+ const sabe=el.sabe.value.trim(),freno=el.freno.value,ventas=el.ventas.value;
+ if(sabe.length<2)return avisa('Cuéntame qué sabes hacer.',el.sabe);
+ if(!freno)return avisa('Elige qué te frena hoy.',el.freno);
+ if(!ventas)return avisa('Dime si ya has vendido.',el.ventas);
  if(!el.acepta.checked)return avisa('Marca la autorización para agendar.',el.acepta);
  avisa('');ocupado(true);const inicio=hora;let r;
- try{r=await pide(REG,{method:'POST',body:new URLSearchParams({accion:'reservar',red:RED,inicio,nombre,correo,acepta:'si',web:el.web.value})})}catch(_){}
+ try{r=await pide(REG,{method:'POST',body:new URLSearchParams({accion:'reservar',red:RED,inicio,nombre,correo,sabe,freno,ventas,acepta:'si',web:el.web.value})})}catch(_){}
  ocupado(false);
  if(r&&r.ok===true&&r.inicio){const c={inicio:r.inicio,meet:meetOk(r.meet),correo:r.correo===true};guardar(c);pista('llamada');return confirmada(c)}
  if(r&&r.error==='ocupado'){hora='';avisa('Ese cupo se acaba de tomar. Elige otra hora; tus datos siguen aquí.');await carga(true);return $('#dia').scrollIntoView()}
