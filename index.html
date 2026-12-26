@@ -16,7 +16,7 @@ button,a,input{font-family:B,sans-serif}:focus-visible{outline:3px solid var(--n
 /* portada A: foto a sangre, luz y vidrio */
 #home{padding:0;--alto:max(800px,min(100vw,520px)*1.8);--sube:min(-56px,calc(clamp(204px,calc(100vh - 522px),440px) - 414px))}#home.on{animation:none}
 .yo{position:absolute;z-index:-1;left:0;right:0;top:0;height:calc(var(--alto) + var(--sube));overflow:hidden}
-.yo img{position:absolute;left:50%;top:var(--sube);height:var(--alto);width:auto;max-width:none;transform:translateX(-47.8%);transform-origin:47% 32%;animation:z 14s ease-in-out infinite alternate}
+.yo img{position:absolute;left:calc(50% - var(--alto)*.29363);top:var(--sube);height:var(--alto);width:calc(var(--alto)*.61429);max-width:none;transform-origin:calc(var(--alto)*.29363) 32%;animation:z 14s ease-in-out infinite alternate}
 @keyframes z{to{scale:1.045}}
 .yo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,10,.5),rgba(8,8,10,0) 20%,rgba(8,8,10,0) 40%,rgba(8,8,10,.62) 52%,rgba(8,8,10,.92) 68%,var(--neg) 98%)}
 .hero{padding:clamp(204px,calc(100vh - 522px),440px) 20px 14px;text-shadow:0 2px 24px rgba(0,0,0,.45)}
