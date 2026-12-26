@@ -73,17 +73,14 @@ button,a,input{font-family:B,sans-serif}:focus-visible{outline:3px solid var(--n
 
 /* guía */
 .back{display:inline-block;background:var(--vidrio);border:1px solid var(--borde);border-radius:99px;color:#fff;font:700 15px B,sans-serif;cursor:pointer;padding:0 18px;min-height:44px}
-.bar{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:16px 6px 30px}.bar i{height:5px;border-radius:5px;background:rgba(255,255,255,.13);transition:background-color .4s}.bar i.on{background:#fff}
+.bar{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:16px 6px 30px}.bar i{height:5px;border-radius:5px;background:rgba(255,255,255,.13);transition:background-color .4s}.bar i.on{background:#fff}
 #lista{padding-top:26px}#q>h2,#lista>h2{font-size:var(--t1);line-height:.98;letter-spacing:-.052em;margin:0 8px 14px}
 .tip{color:#C5CCD7;margin:0 8px 24px;max-width:22em;font-size:var(--cuerpo)}
-.opt{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;text-align:left;font:800 19px/1.2 B,sans-serif;letter-spacing:-.022em;background:var(--vidrio);color:#fff;border:1px solid var(--borde);border-width:0 1px;border-top:1px solid var(--sep);padding:14px 22px;min-height:68px;cursor:pointer;transition:background-color .18s,color .18s}
-.opt:after{content:"";flex:none;width:17px;height:17px;background:var(--gris);-webkit-mask:var(--flecha) center/contain no-repeat;mask:var(--flecha) center/contain no-repeat}
-.tip+.opt{border-radius:26px 26px 0 0;border-top:1px solid var(--borde)}.opt:last-child{border-radius:0 0 26px 26px;border-bottom:1px solid var(--borde)}
-@media (hover:hover){.opt:hover{background:rgba(150,160,178,.24)}}
-.opt:active{background:rgba(150,160,178,.3)}
-.opt.sel{background:var(--nar);color:var(--tinta)}.opt.sel:after{background:var(--tinta)}
-#q .opt:nth-of-type(1):nth-last-of-type(2),#q .opt:nth-of-type(1):nth-last-of-type(2)~.opt{border:1px solid var(--borde);border-radius:30px;margin-bottom:8px;min-height:clamp(132px,21vh,184px);flex-direction:column;align-items:flex-start;justify-content:flex-end;font-size:clamp(30px,8.8vw,40px);letter-spacing:-.045em;line-height:1;padding:20px 22px 22px}
-#q .opt:nth-of-type(1):nth-last-of-type(2):after,#q .opt:nth-of-type(1):nth-last-of-type(2)~.opt:after{order:-1;align-self:flex-end;margin-bottom:auto;width:22px;height:22px}
+.opt{display:flex;align-items:center;gap:15px;width:100%;text-align:left;font:700 18px/1.3 B,sans-serif;letter-spacing:-.015em;background:var(--vidrio);color:#fff;border:1.5px solid var(--borde);border-radius:20px;padding:16px 18px;margin-bottom:10px;min-height:66px;cursor:pointer;transition:background-color .18s,border-color .18s}
+.opt:before{content:"";flex:none;box-sizing:border-box;width:28px;height:28px;border-radius:50%;border:2px solid var(--gris);font:800 17px/24px B;text-align:center;color:var(--tinta);transition:background-color .18s,border-color .18s}
+@media (hover:hover){.opt:hover{border-color:var(--gris)}}
+.opt:active{background:rgba(150,160,178,.22)}
+.opt.sel{border-color:var(--nar);background:rgba(255,90,0,.16)}.opt.sel:before{content:"✓";background:var(--nar);border-color:var(--nar)}
 
 /* registro */
 .campo{display:block;background:var(--vidrio);border:1px solid var(--borde);border-radius:22px;padding:11px 20px 9px;margin-bottom:8px;font-size:var(--apoyo);font-weight:700;color:var(--gris);cursor:text;transition:border-color .2s}
@@ -143,7 +140,7 @@ h3{font-size:20px;margin:30px 10px 12px}
 <nav class="cuatro">
 <button class="btn viva eco" data-go="eco">Mi ecosistema<small>13 piezas, un solo sistema</small><canvas class="mini3" data-k="orbita" aria-hidden="true"></canvas></button>
 <button class="btn viva trabaja ver">Mira mi sistema trabajando<canvas class="mini3" data-k="red" aria-hidden="true"></canvas></button>
-<button class="btn o" data-go="guide">Descargar mi guía en PDF<small>Gratis · la recibes en 4 pasos</small></button>
+<button class="btn o" data-go="guide">Descargar mi guía en PDF<small>Gratis · 5 preguntas, 1 minuto</small></button>
 <a class="btn g cal">Agendar mis 15 minutos<small>Para quien quiere empezar en serio</small></a>
 </nav>
 </div>
@@ -335,7 +332,7 @@ window.__ag={enciende,estado:()=>({t:Math.round(T),corre:!!raf}),total:TOTAL,ir:
 
 <section class="v" id="clase"><button class="back" data-go="home">← Volver</button><div id="lista"></div><nav class="ir" aria-label="Ir a otra página"><a href="index.html" data-ir="inicio">Inicio</a><a href="index.html#eco" data-ir="eco">Ecosistema</a><a href="index.html#motor" data-ir="motor">Mi sistema</a><a href="index.html#guia" data-ir="guia">Guía PDF</a><a href="agenda.html" data-ir="agenda">Agendar</a></nav></section>
 
-<section class="v" id="guide"><button class="back" id="atras">← Volver</button><div class="bar"><i></i><i></i><i></i><i></i></div><div id="q"></div><nav class="ir" aria-label="Ir a otra página"><a href="index.html" data-ir="inicio">Inicio</a><a href="index.html#eco" data-ir="eco">Ecosistema</a><a href="index.html#motor" data-ir="motor">Mi sistema</a><a href="agenda.html" data-ir="agenda">Agendar</a></nav></section>
+<section class="v" id="guide"><button class="back" id="atras">← Volver</button><div class="bar"><i></i><i></i><i></i><i></i><i></i></div><div id="q"></div><nav class="ir" aria-label="Ir a otra página"><a href="index.html" data-ir="inicio">Inicio</a><a href="index.html#eco" data-ir="eco">Ecosistema</a><a href="index.html#motor" data-ir="motor">Mi sistema</a><a href="agenda.html" data-ir="agenda">Agendar</a></nav></section>
 
 <section class="v" id="eco"><button class="back" data-go="home">← Volver</button>
 <h2><b>13 piezas.</b><span class="k">Un solo <span class="mano">sistema.</span></span></h2><p class="tip">Gíralo con el dedo. Cada pieza enciende tu negocio.</p>
@@ -462,15 +459,20 @@ $$('.ver').forEach(b=>b.onclick=()=>{go('motor');__ag.enciende()});
 let A={},EN=0;
 $('#atras').onclick=()=>EN?step(EN-1):go('home');
 const barra=n=>{EN=n;$$('.bar i').forEach((e,i)=>e.classList.toggle('on',i<n))};
-function step(n){barra(n);if(n)pista('paso'+n);
- if(n===0)return pick('¿En qué punto estás hoy?','Tu plan cambia según tu respuesta.',PUNTOS,'punto',v=>{A.p=v;step(1)});
- if(n===1)return frase();
- if(n===2)return pick('¿Qué te frena hoy?','Elige lo que más se repite, no lo que suena mejor.',FRENOS[A.p].map(f=>f.o),'frena',v=>{A.f=v;step(3)});
- if(n===3)return pick('¿Cuánto tiempo real tienes?','Esta semana. Te doy un plan que quepa ahí.',TIEMPOS,'real',v=>{A.t=v;step(4)});
+function step(n){barra(n);if(n&&n<5)pista('paso'+n);
+ if(n===0)return pick('¿En qué punto estás hoy?','Toca una. Aquí no hay respuesta mala.',PUNTOS,'punto',v=>{A.p=v;step(1)});
+ if(n===1)return oficio();
+ if(n===2)return pick('¿Qué te frena hoy?','La que más se repite en tu cabeza.',FRENOS[A.p].map(f=>f.o),'frena',v=>{A.f=v;step(3)});
+ if(n===3)return pick('¿Qué quieres lograr primero?','Pensando en los próximos 3 meses.',METAS,'lograr',v=>{A.m=METAS[v];step(4)});
+ if(n===4)return pick('¿Cuánto tiempo puedes darle?','Cada semana, siendo realista.',TIEMPOS,'darle',v=>{A.t=v;step(5)});
  registro()}
 function pick(t,s,o,golpe,fn){const q=$('#q');q.innerHTML=`<h2>${t.replace(golpe,`<span class="mano">${golpe}</span>`)}</h2><p class="tip">${s}</p>`;let ya=false;o.forEach((l,i)=>{const b=document.createElement('button');b.className='opt';b.style.setProperty('--i',i);b.textContent=l;b.onclick=()=>{if(ya)return;ya=true;b.classList.add('sel');setTimeout(()=>fn(i),280)};q.appendChild(b)});scrollTo(0,0)}
-const SECTORES=[['Cocina y alimentos','la cocina'],['Belleza y cuidado personal','la belleza'],['Salud y bienestar','su bienestar'],['Oficios y reparaciones','las reparaciones'],['Ventas y negocios','sus ventas'],['Diseño y contenido','su contenido'],['Enseñar o explicar','lo que quiere aprender'],['Otra cosa','']];
-function frase(){return pick('¿Qué se te da bien?','Toca la que más se parezca a lo tuyo.',SECTORES.map(s=>s[0]),'bien',i=>{A.q='';A.k=SECTORES[i][1];A.s=SECTORES[i][0];step(2)})}
+const METAS=['Conseguir mi primer cliente','Vender de forma constante','No depender solo de mis horas','Descubrir qué puedo vender'];
+function oficio(){const q=$('#q');q.innerHTML=`<h2>¿A qué te <span class="mano">dedicas?</span></h2><p class="tip">Tu profesión u oficio. Con dos palabras basta.</p><form id="of" novalidate><label class="campo grande">Me dedico a<input name="oficio" maxlength="60" autocomplete="organization-title" enterkeyhint="next" placeholder="enfermería, mecánica…"></label><p id="err" role="alert"></p><button class="btn o" type="submit">Continuar</button></form>`;
+ const f=$('#of'),x=f.elements.oficio;x.value=A.s||'';x.oninput=()=>{$('#err').textContent=''};
+ f.onsubmit=e=>{e.preventDefault();const v=x.value.replace(/[<>|]/g,'').replace(/\s+/g,' ').trim().slice(0,60);
+  if(v.length<3){$('#err').textContent='Escribe a qué te dedicas.';x.focus();return}
+  A.s=v;A.q='';A.k='';document.activeElement.blur();step(2)};scrollTo(0,0)}
 const CAMPOS=`<label class="campo">Correo<input name="correo" type="email" inputmode="email" autocomplete="email" maxlength="120" required></label><label class="campo">WhatsApp<input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="22" required></label><label class="trampa" aria-hidden="true">Web<input name="web" tabindex="-1" autocomplete="off"></label><label class="ok"><input type="checkbox" name="acepta" required><span>Autorizo que Jesús Rodríguez guarde estos datos y me contacte por WhatsApp o correo. Puedo pedir que los borre cuando quiera. <a href="privacidad.html" target="_blank" rel="noopener" style="color:inherit">Privacidad</a></span></label><p id="err" role="alert"></p>`;
 /* valida el formulario; devuelve los datos o null */
 function datos(f){const el=f.elements,err=f.querySelector('#err'),correo=el.correo.value.trim(),whatsapp=el.whatsapp.value.trim(),dig=whatsapp.replace(/\D/g,''),
@@ -482,7 +484,7 @@ function registro(){const d=data(),q=$('#q');
  q.innerHTML=`<h2 class="res">${d.title}<span class="mano">está listo.</span></h2><p class="tip">Déjame tus datos y descarga tu guía en PDF.</p><form id="reg" novalidate>${CAMPOS}<button class="btn o" type="submit">Continuar a mi descarga</button></form>`;
  const f=$('#reg');rellena(f);
  f.onsubmit=e=>{e.preventDefault();const v=datos(f);if(!v)return;guardaFrase();
-  if(REG){try{fetch(REG,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({...v,red:RED,nivel:PUNTOS[A.p],respuestas:`Bueno en: ${A.s} | Freno: ${FRENOS[A.p][A.f].o} | Tiempo: ${TIEMPOS[A.t]}`})}).catch(()=>{})}catch(_){}}
+  if(REG){try{fetch(REG,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({...v,red:RED,nivel:PUNTOS[A.p],respuestas:`Profesión: ${A.s} | Meta: ${A.m} | Freno: ${FRENOS[A.p][A.f].o} | Tiempo: ${TIEMPOS[A.t]}`})}).catch(()=>{})}catch(_){}}
   pista('registro');location.href='recurso.html#'+codigo()};scrollTo(0,0)}
 /* lista de la primera clase: queda en la misma hoja */
 function clase(){const q=$('#lista');q.innerHTML=`<h2>Mi primera <span class="mano">clase.</span></h2><p class="tip">Aún no tiene fecha. Déjame tus datos y te aviso cuando abra.</p><form id="cl" novalidate>${CAMPOS}<button class="btn o" type="submit">Quiero que me avises</button></form>`;
@@ -490,7 +492,7 @@ function clase(){const q=$('#lista');q.innerHTML=`<h2>Mi primera <span class="ma
  f.onsubmit=async e=>{e.preventDefault();if(va)return;const v=datos(f);if(!v)return;va=true;b.disabled=true;b.textContent='Guardando…';let ok=false;const c=new AbortController(),z=setTimeout(()=>c.abort(),25000);
   try{ok=(await(await fetch(REG,{method:'POST',signal:c.signal,body:new URLSearchParams({...v,red:RED,nivel:'Lista de la primera clase',respuestas:'Quiere aviso de la primera clase'})})).json()).ok===true}catch(_){}clearTimeout(z);
   if(!ok){va=false;b.disabled=false;b.textContent='Quiero que me avises';f.querySelector('#err').textContent='No pudimos guardar tus datos. Inténtalo de nuevo.';return}
-  q.innerHTML=`<h2>Estás en la <span class="mano">lista.</span></h2><p class="tip">Te aviso cuando la clase tenga fecha. Mientras tanto, arma tu plan.</p><button class="btn o">Hacer mi plan<small>4 pasos · gratis</small></button>`;q.querySelector('button').onclick=()=>go('guide');scrollTo(0,0)}}
+  q.innerHTML=`<h2>Estás en la <span class="mano">lista.</span></h2><p class="tip">Te aviso cuando la clase tenga fecha. Mientras tanto, arma tu plan.</p><button class="btn o">Hacer mi plan<small>5 preguntas · gratis</small></button>`;q.querySelector('button').onclick=()=>go('guide');scrollTo(0,0)}}
 /* ecosistema: 13 piezas en órbita 3D alrededor del negocio; se gira con el dedo */
 const cv=$('#sys'),g=cv.getContext('2d'),QUIETO=matchMedia('(prefers-reduced-motion: reduce)').matches,N=M.length,PASO=Math.PI*2/N;
 const ID=['M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7','M5 4v8a7 7 0 0 0 14 0V4h-4.5v8a2.5 2.5 0 0 1-5 0V4zM5 8.5h4.5M14.500 8.5H19','M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6','M13 2 4 14h7l-1 8 9-12h-7z','M3 7h12v10H3zM15 11l6-4v10l-6-4','M6 3h12l4 6-10 12L2 9zM2 9h20M12 21 8 9l4-6 4 6z','M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.5.9 1.200.9 2.100h5.200c0-.9.3-1.600.9-2.100A6 6 0 0 0 12 3z','M12 2c4 3 5 7 5 11l-2 3H9l-2-3c0-4 1-8 5-11zM7 12l-3 3v4l4-3M17 12l3 3v4l-4-3M12 7.500a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400M12 18.500V22','M2 12h4l3-8 5 16 3-8h5','M3 20h5v-5h5v-5h5V5h3','M7 7h10v10H7zM10 2.500V7M14 2.500V7M10 17v4.500M14 17v4.500M2.500 10H7M2.500 14H7M17 10h4.500M17 14h4.500','M3 21h18M6 21v-8M12 21V4M18 21v-5','M20 11a8 8 0 1 0-2.200 6M20 4v7h-7'],IC=ID.map(d=>new Path2D(d));

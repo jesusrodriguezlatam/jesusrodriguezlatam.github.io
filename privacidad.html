@@ -73,17 +73,14 @@ button,a,input{font-family:B,sans-serif}:focus-visible{outline:3px solid var(--n
 
 /* guía */
 .back{display:inline-block;background:var(--vidrio);border:1px solid var(--borde);border-radius:99px;color:#fff;font:700 15px B,sans-serif;cursor:pointer;padding:0 18px;min-height:44px}
-.bar{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:16px 6px 30px}.bar i{height:5px;border-radius:5px;background:rgba(255,255,255,.13);transition:background-color .4s}.bar i.on{background:#fff}
+.bar{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:16px 6px 30px}.bar i{height:5px;border-radius:5px;background:rgba(255,255,255,.13);transition:background-color .4s}.bar i.on{background:#fff}
 #lista{padding-top:26px}#q>h2,#lista>h2{font-size:var(--t1);line-height:.98;letter-spacing:-.052em;margin:0 8px 14px}
 .tip{color:#C5CCD7;margin:0 8px 24px;max-width:22em;font-size:var(--cuerpo)}
-.opt{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;text-align:left;font:800 19px/1.2 B,sans-serif;letter-spacing:-.022em;background:var(--vidrio);color:#fff;border:1px solid var(--borde);border-width:0 1px;border-top:1px solid var(--sep);padding:14px 22px;min-height:68px;cursor:pointer;transition:background-color .18s,color .18s}
-.opt:after{content:"";flex:none;width:17px;height:17px;background:var(--gris);-webkit-mask:var(--flecha) center/contain no-repeat;mask:var(--flecha) center/contain no-repeat}
-.tip+.opt{border-radius:26px 26px 0 0;border-top:1px solid var(--borde)}.opt:last-child{border-radius:0 0 26px 26px;border-bottom:1px solid var(--borde)}
-@media (hover:hover){.opt:hover{background:rgba(150,160,178,.24)}}
-.opt:active{background:rgba(150,160,178,.3)}
-.opt.sel{background:var(--nar);color:var(--tinta)}.opt.sel:after{background:var(--tinta)}
-#q .opt:nth-of-type(1):nth-last-of-type(2),#q .opt:nth-of-type(1):nth-last-of-type(2)~.opt{border:1px solid var(--borde);border-radius:30px;margin-bottom:8px;min-height:clamp(132px,21vh,184px);flex-direction:column;align-items:flex-start;justify-content:flex-end;font-size:clamp(30px,8.8vw,40px);letter-spacing:-.045em;line-height:1;padding:20px 22px 22px}
-#q .opt:nth-of-type(1):nth-last-of-type(2):after,#q .opt:nth-of-type(1):nth-last-of-type(2)~.opt:after{order:-1;align-self:flex-end;margin-bottom:auto;width:22px;height:22px}
+.opt{display:flex;align-items:center;gap:15px;width:100%;text-align:left;font:700 18px/1.3 B,sans-serif;letter-spacing:-.015em;background:var(--vidrio);color:#fff;border:1.5px solid var(--borde);border-radius:20px;padding:16px 18px;margin-bottom:10px;min-height:66px;cursor:pointer;transition:background-color .18s,border-color .18s}
+.opt:before{content:"";flex:none;box-sizing:border-box;width:28px;height:28px;border-radius:50%;border:2px solid var(--gris);font:800 17px/24px B;text-align:center;color:var(--tinta);transition:background-color .18s,border-color .18s}
+@media (hover:hover){.opt:hover{border-color:var(--gris)}}
+.opt:active{background:rgba(150,160,178,.22)}
+.opt.sel{border-color:var(--nar);background:rgba(255,90,0,.16)}.opt.sel:before{content:"✓";background:var(--nar);border-color:var(--nar)}
 
 /* registro */
 .campo{display:block;background:var(--vidrio);border:1px solid var(--borde);border-radius:22px;padding:11px 20px 9px;margin-bottom:8px;font-size:var(--apoyo);font-weight:700;color:var(--gris);cursor:text;transition:border-color .2s}
@@ -142,7 +139,7 @@ main{padding:10px 20px 48px}main .back{display:inline-flex;align-items:center;te
 <a class="back" href="index.html">← Inicio</a>
 <h1>Tus datos,<span class="mano">claros.</span></h1>
 <p>Esta página es de Jesús Rodríguez. Aquí te explico qué guardo y para qué.</p>
-<h2>Qué guardo</h2><p>Si pides la guía: tu correo, tu WhatsApp, las respuestas de tu plan y la red desde donde llegaste.</p><p>Si agendas una llamada: tu nombre, tu correo, tus respuestas sobre qué sabes hacer, qué te frena, si ya has vendido y si invertirías en aprender, la hora que elegiste y la red desde donde llegaste.</p>
+<h2>Qué guardo</h2><p>Si pides la guía: tu correo, tu WhatsApp, a qué te dedicas, las respuestas de tu plan y la red desde donde llegaste.</p><p>Si agendas una llamada: tu nombre, tu correo, tus respuestas sobre qué sabes hacer, qué te frena, si ya has vendido y si invertirías en aprender, la hora que elegiste y la red desde donde llegaste.</p>
 <p>Si solo miras: cuento la visita, los botones que se tocan, el paso donde se queda y la red de donde llega. Sin tu nombre y con un número al azar que se borra al cerrar la pestaña.</p>
 <h2>Para qué</h2><p>Para entregarte la guía, atender tu llamada, enviarte su confirmación por correo y escribirte por WhatsApp o correo sobre mis clases y recursos. Las respuestas me sirven para preparar la llamada y, sumadas sin tu nombre, para mejorar lo que enseño y ofrezco. Las visitas me sirven para mejorar la página.</p><p>No vendo tus datos.</p>
 <h2>Dónde quedan</h2><p>En una hoja de cálculo y un calendario de Google, en mi cuenta. La página está alojada en GitHub. Google y GitHub pueden registrar datos técnicos de la visita, como la dirección de internet.</p><p>En tu celular quedan guardadas tu frase del plan y la hora de tu llamada, para mostrártelas al volver. Se borran al limpiar los datos del navegador.</p>
