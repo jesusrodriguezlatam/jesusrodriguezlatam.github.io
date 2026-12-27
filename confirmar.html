@@ -298,7 +298,7 @@ function minis(){const Q=$$('canvas.mini3');if(!Q.length)return;const quieto=mat
 /* seguimiento sin nombres: cuenta visitas, botones y pasos. El número de visita es al azar y se borra al cerrar la pestaña */
 const RED=(()=>{try{const g=sessionStorage.getItem('jr_red');if(g)return g;const N={ig:'Instagram',fb:'Facebook',tt:'TikTok',yt:'YouTube',wa:'WhatsApp'},u=navigator.userAgent,h=document.referrer.split('/')[2]||'';
  const v=N[new URLSearchParams(location.search).get('r')]||(/Instagram/.test(u)||/instagram\.com$/.test(h)?'Instagram':/FBAN|FBAV/.test(u)||/facebook\.com$/.test(h)?'Facebook':/musical_ly|BytedanceWebview|TikTok/i.test(u)||/tiktok\.com$/.test(h)?'TikTok':/youtube\.com$/.test(h)?'YouTube':'Directo');sessionStorage.setItem('jr_red',v);return v}catch(_){return'Directo'}})();
-/* píxel de Meta: solo en el sitio publicado, solo si la persona acepta, y nunca en las pantallas con códigos (recurso, confirmar).
+/* píxel de Meta: solo en el sitio publicado, sin aviso en pantalla (decisión de Jesús, 26/12/2026; se explica y se apaga en Privacidad), y nunca en las pantallas con códigos (recurso, confirmar).
    Sin datos personales: visita (PageView), registro de la guía (Lead) y llamada reservada (Schedule). */
 const PX='764647108544980',PXOK=(()=>{try{return location.hostname==='jesusrodriguezlatam.github.io'&&/^\/(index\.html|agenda\.html)?$/.test(location.pathname)}catch(_){return false}})();
 function pxLee(){try{return localStorage.getItem('jr_meta')}catch(_){return null}}
@@ -306,14 +306,7 @@ function pxCarga(){if(window.fbq)return;const n=window.fbq=function(){n.callMeth
  const s=document.createElement('script');s.async=true;s.src='https://connect.facebook.net/en_US/fbevents.js';document.head.appendChild(s);
  fbq('set','autoConfig',false,PX);fbq('init',PX);fbq('track','PageView')}
 function pxEvento(e){try{const n={registro:'Lead',llamada:'Schedule'}[e];if(n&&window.fbq)fbq('track',n)}catch(_){}}
-function pxAviso(){if(!PXOK)return;const v=pxLee();if(v==='si')return pxCarga();if(v==='no')return;
- const d=document.createElement('div');d.setAttribute('role','dialog');d.setAttribute('aria-label','Permiso de medición');
- d.style.cssText='position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:99;max-width:460px;margin:0 auto;padding:14px 16px;border-radius:18px;background:#14151a;border:1px solid rgba(255,255,255,.18);color:#fff;font:400 14px/1.4 B,sans-serif';
- d.innerHTML='<p style="margin:0 0 10px;font-size:14px;color:#fff">¿Me dejas medir tu visita con Meta para mejorar mis anuncios? <a href="privacidad.html" style="color:#FF8A4D">Ver cómo</a></p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" data-v="no">No, gracias</button><button type="button" data-v="si">Aceptar</button></div>';
- d.querySelectorAll('button').forEach(b=>{b.style.cssText='min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:'+(b.dataset.v==='si'?'#FF5A00':'transparent')+';color:#fff;font:700 15px B,sans-serif;cursor:pointer';
-  b.onclick=()=>{try{localStorage.setItem('jr_meta',b.dataset.v)}catch(_){}d.remove();if(b.dataset.v==='si')pxCarga()}});
- document.body.appendChild(d)}
-pxAviso();
+if(PXOK&&pxLee()!=='no')pxCarga();
 function pista(e){pxEvento(e);try{if(!REG||location.protocol!=='https:'||navigator.webdriver)return;const y=JSON.parse(sessionStorage.getItem('jr_pistas')||'[]');if(y.includes(e))return;y.push(e);sessionStorage.setItem('jr_pistas',JSON.stringify(y));
  let v=sessionStorage.getItem('jr_visita');if(!v){v=Math.random().toString(36).slice(2,10);sessionStorage.setItem('jr_visita',v)}
  const d=new URLSearchParams({accion:'evento',visita:v,evento:e,red:RED});if(!(navigator.sendBeacon&&navigator.sendBeacon(REG,d)))fetch(REG,{method:'POST',mode:'no-cors',keepalive:true,body:d}).catch(()=>{})}catch(_){}}
