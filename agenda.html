@@ -340,8 +340,8 @@ function minis(){const Q=$$('canvas.mini3');if(!Q.length)return;const quieto=mat
  new IntersectionObserver(e=>{const va=e.some(x=>x.isIntersecting);if(va&&!raf)raf=requestAnimationFrame(tic);else if(!va&&raf){cancelAnimationFrame(raf);raf=0}}).observe(Q[0].closest('.cuatro'))}
 
 /* seguimiento sin nombres: cuenta visitas, botones y pasos. El número de visita es al azar y se borra al cerrar la pestaña */
-const RED=(()=>{try{const g=sessionStorage.getItem('jr_red');if(g)return g;const N={ig:'Instagram',fb:'Facebook',tt:'TikTok',yt:'YouTube',wa:'WhatsApp'},u=navigator.userAgent,h=document.referrer.split('/')[2]||'';
- const v=N[new URLSearchParams(location.search).get('r')]||(/Instagram/.test(u)||/instagram\.com$/.test(h)?'Instagram':/FBAN|FBAV/.test(u)||/facebook\.com$/.test(h)?'Facebook':/musical_ly|BytedanceWebview|TikTok/i.test(u)||/tiktok\.com$/.test(h)?'TikTok':/youtube\.com$/.test(h)?'YouTube':'Directo');sessionStorage.setItem('jr_red',v);return v}catch(_){return'Directo'}})();
+const RED=(()=>{try{const g=sessionStorage.getItem('jr_red');if(g)return g;const N={ig:'Instagram',fb:'Facebook',tt:'TikTok',yt:'YouTube',wa:'WhatsApp',fp:'Fanpage',pa:'Meta pauta',gg:'Google',tp:'TikTok pauta'},u=navigator.userAgent,h=document.referrer.split('/')[2]||'';
+ const q=new URLSearchParams(location.search),v=N[q.get('r')]||(['gclid','gbraid','wbraid'].some(k=>q.has(k))?'Google':'')||(/Instagram/.test(u)||/instagram\.com$/.test(h)?'Instagram':/FBAN|FBAV/.test(u)||/facebook\.com$/.test(h)?'Facebook':/musical_ly|BytedanceWebview|TikTok/i.test(u)||/tiktok\.com$/.test(h)?'TikTok':/youtube\.com$/.test(h)?'YouTube':'Directo');sessionStorage.setItem('jr_red',v);return v}catch(_){return'Directo'}})();
 /* píxel de Meta: solo en el sitio publicado, sin aviso en pantalla (decisión de Jesús, 26/12/2026; se explica y se apaga en Privacidad), y nunca en las pantallas con códigos (recurso, confirmar).
    Sin datos personales: visita (PageView), registro de la guía (Lead) y llamada reservada (Schedule). */
 const PX='764647108544980',PXOK=(()=>{try{return location.hostname==='jesusrodriguezlatam.github.io'&&/^\/(index\.html|agenda\.html)?$/.test(location.pathname)}catch(_){return false}})();
@@ -349,8 +349,14 @@ function pxLee(){try{return localStorage.getItem('jr_meta')}catch(_){return null
 function pxCarga(){if(window.fbq)return;const n=window.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};window._fbq=n;n.push=n;n.loaded=true;n.version='2.0';n.queue=[];
  const s=document.createElement('script');s.async=true;s.src='https://connect.facebook.net/en_US/fbevents.js';document.head.appendChild(s);
  fbq('set','autoConfig',false,PX);fbq('init',PX);fbq('track','PageView')}
-function pxEvento(e){try{const n={registro:'Lead',llamada:'Schedule'}[e];if(n&&window.fbq)fbq('track',n)}catch(_){}}
-if(PXOK&&pxLee()!=='no')pxCarga();
+/* píxel de TikTok «IMPACTO ADS WEB»: mismas reglas que el de Meta y el mismo botón para apagarlo */
+const TT='CPB5FM3C77U0C68RQ13G';
+function ttCarga(){if(window.ttq)return;const t=window.ttq=[];window.TiktokAnalyticsObject='ttq';
+ ['page','track','identify','instances','debug','on','off','once','ready','alias','group','enableCookie','disableCookie','holdConsent','revokeConsent','grantConsent'].forEach(m=>{t[m]=function(){t.push([m].concat([].slice.call(arguments)))}});
+ const u='https://analytics.tiktok.com/i18n/pixel/events.js';t._i={[TT]:[]};t._i[TT]._u=u;t._t={[TT]:+new Date};t._o={[TT]:{}};
+ const s=document.createElement('script');s.async=true;s.src=u+'?sdkid='+TT+'&lib=ttq';document.head.appendChild(s);t.page()}
+function pxEvento(e){try{const n={registro:'Lead',llamada:'Schedule'}[e];if(n&&window.fbq)fbq('track',n);if(n&&window.ttq)ttq.track(n)}catch(_){}}
+if(PXOK&&pxLee()!=='no'){pxCarga();ttCarga()}
 function pista(e){pxEvento(e);try{if(!REG||location.protocol!=='https:'||navigator.webdriver)return;const y=JSON.parse(sessionStorage.getItem('jr_pistas')||'[]');if(y.includes(e))return;y.push(e);sessionStorage.setItem('jr_pistas',JSON.stringify(y));
  let v=sessionStorage.getItem('jr_visita');if(!v){v=Math.random().toString(36).slice(2,10);sessionStorage.setItem('jr_visita',v)}
  const d=new URLSearchParams({accion:'evento',visita:v,evento:e,red:RED});if(!(navigator.sendBeacon&&navigator.sendBeacon(REG,d)))fetch(REG,{method:'POST',mode:'no-cors',keepalive:true,body:d}).catch(()=>{})}catch(_){}}
