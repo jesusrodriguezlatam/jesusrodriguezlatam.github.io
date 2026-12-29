@@ -428,7 +428,7 @@ f.onsubmit=async e=>{e.preventDefault();if(enviando)return;
  avisa('No pudimos reservar. Revisa tu conexión e inténtalo de nuevo.')};
 const CLAVE='jr_llamada';
 /* el enlace de WhatsApp llega solo al reservar: el número no está en esta página */
-const waOk=u=>typeof u==='string'&&/^https:\/\/wa\.me\/\d{10,15}\?text=[\w%.!~*'()-]+$/.test(u)?u.replace(/\.\.$/,'.'):'';
+const waOk=u=>typeof u==='string'&&/^https:\/\/(wa\.me\/\d{10,15}\?|api\.whatsapp\.com\/send\?phone=\d{10,15}&)text=[\w%.!~*'()-]+$/.test(u)?u.replace(/\.\.$/,'.'):'';
 const meetOk=u=>typeof u==='string'&&/^https:\/\/meet\.google\.com\/[A-Za-z0-9\-_\/?=&.]+$/.test(u)?u:'';
 /* solo se guarda la fecha y el enlace, nunca datos personales */
 const guardar=c=>{try{localStorage.setItem(CLAVE,JSON.stringify(c))}catch(_){}};
