@@ -565,10 +565,10 @@ addEventListener('resize',()=>{if($('#eco').classList.contains('on'))paint()});
 $$('[data-go=eco]').forEach(b=>b.addEventListener('click',()=>{abre();document.fonts.load('800 30px B').then(paint)}));
 /* la foto da luz a las pantallas interiores */
 document.fonts.load('40px K');document.documentElement.style.setProperty('--foto',`url(${$('.yo img').src})`);
-wire();if(location.hash==='#guia'){history.replaceState(null,'',location.pathname);go('guide')}
-if(location.hash==='#eco'){history.replaceState(null,'',location.pathname);$('button.eco').click()}
-if(location.hash==='#motor'){history.replaceState(null,'',location.pathname);$('.ver').click()}
-if(location.hash==='#clase'){history.replaceState(null,'',location.pathname);go('clase')}
+wire();if(location.hash==='#guia'){history.replaceState(null,'',location.pathname+location.search);go('guide')}
+if(location.hash==='#eco'){history.replaceState(null,'',location.pathname+location.search);$('button.eco').click()}
+if(location.hash==='#motor'){history.replaceState(null,'',location.pathname+location.search);$('.ver').click()}
+if(location.hash==='#clase'){history.replaceState(null,'',location.pathname+location.search);go('clase')}
 minis();
 document.fonts.load('800 30px B').then(()=>{paint();requestAnimationFrame(draw)});
 </script></body></html>
