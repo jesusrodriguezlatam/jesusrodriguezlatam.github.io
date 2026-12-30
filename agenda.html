@@ -355,8 +355,13 @@ function ttCarga(){if(window.ttq)return;const t=window.ttq=[];window.TiktokAnaly
  ['page','track','identify','instances','debug','on','off','once','ready','alias','group','enableCookie','disableCookie','holdConsent','revokeConsent','grantConsent'].forEach(m=>{t[m]=function(){t.push([m].concat([].slice.call(arguments)))}});
  const u='https://analytics.tiktok.com/i18n/pixel/events.js';t._i={[TT]:[]};t._i[TT]._u=u;t._t={[TT]:+new Date};t._o={[TT]:{}};
  const s=document.createElement('script');s.async=true;s.src=u+'?sdkid='+TT+'&lib=ttq';document.head.appendChild(s);t.page()}
-function pxEvento(e){try{const n={registro:'Lead',llamada:'Schedule'}[e];if(n&&window.fbq)fbq('track',n);if(n&&window.ttq)ttq.track(n)}catch(_){}}
-if(PXOK&&pxLee()!=='no'){pxCarga();ttCarga()}
+/* Google Analytics 4 «Enlace de la bio»: mismas reglas y el mismo botón; sin señales de Google ni anuncios personalizados */
+const GA='G-MQ8CEL789Y';
+function gaCarga(){if(window.gtag)return;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+ const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.appendChild(s);
+ gtag('js',new Date());gtag('config',GA,{allow_google_signals:false,allow_ad_personalization_signals:false})}
+function pxEvento(e){try{const n={registro:'Lead',llamada:'Schedule'}[e];if(n&&window.fbq)fbq('track',n);if(n&&window.ttq)ttq.track(n);const g={registro:'generate_lead',llamada:'agenda_llamada'}[e]||(e!=='entra'&&e);if(g&&window.gtag)gtag('event',g)}catch(_){}}
+if(PXOK&&pxLee()!=='no'){pxCarga();ttCarga();gaCarga()}
 function pista(e){pxEvento(e);try{if(!REG||location.protocol!=='https:'||navigator.webdriver)return;const y=JSON.parse(sessionStorage.getItem('jr_pistas')||'[]');if(y.includes(e))return;y.push(e);sessionStorage.setItem('jr_pistas',JSON.stringify(y));
  let v=sessionStorage.getItem('jr_visita');if(!v){v=Math.random().toString(36).slice(2,10);sessionStorage.setItem('jr_visita',v)}
  const d=new URLSearchParams({accion:'evento',visita:v,evento:e,red:RED});if(!(navigator.sendBeacon&&navigator.sendBeacon(REG,d)))fetch(REG,{method:'POST',mode:'no-cors',keepalive:true,body:d}).catch(()=>{})}catch(_){}}
