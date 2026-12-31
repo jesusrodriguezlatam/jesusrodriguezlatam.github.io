@@ -322,7 +322,7 @@ function clCarga(){if(window.clarity)return;window.clarity=function(){(window.cl
  if(/agenda/.test(location.pathname))document.documentElement.setAttribute('data-clarity-mask','true');
  const s=document.createElement('script');s.async=true;s.src='https://www.clarity.ms/tag/'+CL;document.head.appendChild(s)}
 function pxEvento(e){try{if(e!=='entra'&&window.clarity)clarity('event',e)}catch(_){}
- try{const n={registro:'Lead',llamada:'Schedule'}[e];if(n&&window.fbq)fbq('track',n);if(n&&window.ttq)ttq.track(n);const g={registro:'generate_lead',llamada:'agenda_llamada'}[e]||(e!=='entra'&&e);if(g&&window.gtag)gtag('event',g)}catch(_){}}
+ try{const n={registro:'Lead',llamada:'Schedule'}[e];if(n&&window.fbq)fbq('track',n);if(n&&window.ttq)ttq.track(n);if(!n&&e!=='entra'){if(window.fbq)fbq('trackCustom','jr_'+e);if(window.ttq)ttq.track('jr_'+e)}const g={registro:'generate_lead',llamada:'agenda_llamada'}[e]||(e!=='entra'&&e);if(g&&window.gtag)gtag('event',g)}catch(_){}}
 if(PXOK&&pxLee()!=='no'){pxCarga();ttCarga();gaCarga();clCarga()}
 function pista(e){pxEvento(e);try{if(!REG||location.protocol!=='https:'||navigator.webdriver)return;const y=JSON.parse(sessionStorage.getItem('jr_pistas')||'[]');if(y.includes(e))return;y.push(e);sessionStorage.setItem('jr_pistas',JSON.stringify(y));
  let v=sessionStorage.getItem('jr_visita');if(!v){v=Math.random().toString(36).slice(2,10);sessionStorage.setItem('jr_visita',v)}
